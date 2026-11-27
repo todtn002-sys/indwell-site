@@ -231,6 +231,8 @@ h2 { font-size: clamp(24px, 5.6vw, 32px); line-height: 1.45; margin-top: 10px; }
 .privacy-list li { padding-block: 20px; border-bottom: 1px solid var(--rule); display: grid; gap: 4px; }
 .privacy-list b { font-weight: 600; font-size: 17px; }
 .privacy-list span { color: var(--ink-dim); font-size: 15px; }
+/* 개인정보 구역 제목 아래 사진(덮인 책과 펜) — 하루 장면들과는 다른 사진이라 조용한 구역에만 둔다 */
+.quiet-photo { display: block; width: 100%; height: auto; margin-top: 32px; border-radius: 3px; box-shadow: 0 18px 40px -24px rgba(60, 40, 20, .45); }
 .faq { border-top: 1px solid var(--rule); }
 .faq details { border-bottom: 1px solid var(--rule); padding-block: 18px; }
 .faq summary { cursor: pointer; font-size: 17px; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }

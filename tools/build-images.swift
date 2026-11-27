@@ -18,6 +18,7 @@ let coverDir = "\(home)/dev/Indwell/src/assets/journal"
 let diaryPhoto = "\(home)/Downloads/개발./인드웰 웹사이트 그림 재료/일기 사진 (오래앉아 있던 날).png"
 let umbrellaPhoto = "\(home)/Downloads/개발./인드웰 웹사이트 그림 재료/일기 사진 (우산).png"
 let shelfPhoto = "\(home)/Downloads/개발./인드웰 웹사이트 그림 재료/독후감 책장 (직접 촬영).png"   // 사용자가 직접 찍은 책장(독후감 구역)
+let quietPhoto = "\(home)/Downloads/개발./인드웰 웹사이트 그림 재료/개인정보 구역 사진 (책과 펜).jpg"   // 덮인 책 위의 종이와 펜(맨 아래 개인정보 구역, 2026-11-27)
 let site = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().path
 let oat = CGColor(srgbRed: 0xEF / 255.0, green: 0xE3 / 255.0, blue: 0xD6 / 255.0, alpha: 1)  // 바탕색 --oat
 
@@ -118,5 +119,10 @@ do {
   save(resized(shelf, width: 1536), "\(scenes)/review-shelf-1536.avif", avif, quality: 0.82)
   save(resized(shelf, width: 960), "\(scenes)/review-shelf-960.avif", avif, quality: 0.82)
   save(resized(shelf, width: 1536, flatten: true), "\(scenes)/review-shelf.jpg", .jpeg, quality: 0.8)
+  // 개인정보 구역 사진: 책장 사진과 같은 크기 묶음
+  let quiet = load(quietPhoto)
+  save(resized(quiet, width: 1536), "\(scenes)/quiet-book-1536.avif", avif, quality: 0.82)
+  save(resized(quiet, width: 960), "\(scenes)/quiet-book-960.avif", avif, quality: 0.82)
+  save(resized(quiet, width: 1536, flatten: true), "\(scenes)/quiet-book.jpg", .jpeg, quality: 0.8)
 }
 print("완료: 장면 \(landscape.count + portrait.count) · 앱 화면 \(appShots.count) · 표지 13")

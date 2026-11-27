@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;500;600&display=swap">
 <link rel="preload" href="fonts/indwell-title-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261116a">
-<script src="site.js?v=20261116a" defer></script>
+<link rel="stylesheet" href="site.css?v=20261127a">
+<script src="site.js?v=20261127a" defer></script>
 <!-- 움직임을 쓸지 정하는 단 한 곳: 기기의 '움직임 줄이기'가 꺼져 있을 때만 .motion을 붙인다.
      그림이 그려지기 전에 정해야 멈춘 화면이 잠깐 보였다 바뀌는 깜빡임이 없다. 나머지 판단은 모두 이 표시를 따른다 -->
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
@@ -490,6 +490,10 @@
       <div>
         <p class="eyebrow">개인정보</p>
         <h2>쓴 글은<br>개인적으로만 관리됩니다</h2>
+        <picture>
+          <source type="image/avif" srcset="img/scenes/quiet-book-960.avif 960w, img/scenes/quiet-book-1536.avif 1536w" sizes="(min-width: 820px) 440px, 100vw">
+          <img class="quiet-photo" src="img/scenes/quiet-book.jpg" width="1536" height="1024" alt="덮인 책 위에 놓인 종이와 만년필" loading="lazy" decoding="async">
+        </picture>
       </div>
       <ul class="privacy-list">
         <li><b>계정도, 서버도 없습니다</b><span>글·포스트잇·설정은 모두 휴대폰 안에 저장되며 개발자도 볼 수 없습니다.</span><span>온전히 자신 안에서 깊어지는 공간으로 사용할 수 있습니다.</span></li>
