@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Indwell — 나의 세계를 쓰고, 그 안에 머무는 곳</title>
+<title>Indwell 인드웰 — 일기·메모·글쓰기 노트 앱</title>
 <!-- ★ 이 파일의 문구를 고치면 'python3 tools/build-fonts.py'를 다시 실행할 것(제목 서체에 새 글자를 넣기 위해).
      그림을 바꾸면 'swift tools/build-images.swift'. site.css·site.js를 고치면 아래 ?v= 날짜도 바꿀 것. -->
 <!-- 탭 아이콘: 로고 오른쪽의 아치+별 -->
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <!-- 링크 미리보기(카카오톡·문자 등). og:image와 og:url은 반드시 https://로 시작하는 전체 주소여야 미리보기가 뜬다.
      주소를 바꾸면 아래 두 곳도 함께 바꿀 것 -->
-<meta name="description" content="당신의 생각이 길이 되고, 걸어온 만큼 한 권의 세상이 쌓여 갑니다. 계정도 서버도 없는, 생각이 머무는 글쓰기 공간.">
+<meta name="description" content="일기, 메모, 독후감부터 나만의 책 쓰기까지 한곳에. 계정도 서버도 없이 글은 내 휴대폰에만 저장되는 평생의 서재입니다. 생각이 머무는 글쓰기 앱 Indwell(인드웰).">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Indwell">
 <meta property="og:title" content="Indwell — 나의 세계를 쓰고, 그 안에 머무는 곳">
@@ -21,6 +21,76 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://indwell.kr/">
 <meta name="twitter:card" content="summary_large_image">
+<!-- 검색용(화면에는 안 보임): 제목(title)과 소개 글(description)은 검색 결과에 뜨는 글이고, 위 og:title·og:description은 링크 미리보기 글이라 일부러 다르게 둔다.
+     대표 주소(canonical)와 아래 꼬리표 두 개는 검색 엔진·AI가 읽는 정보다.
+     ★ 꼬리표의 소개 글은 위 description과, 질문·답은 아래 '자주 묻는 질문' 구역의 글과 글자까지 같아야 한다 — 한쪽을 고치면 다른 쪽도 고칠 것.
+     ★ 구글 플레이에 출시되면 operatingSystem을 "iOS, Android"로 바꿀 것. 별점처럼 실제로 없는 정보는 넣지 않는다. -->
+<link rel="canonical" href="https://indwell.kr/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Indwell",
+ "alternateName": "인드웰",
+ "description": "일기, 메모, 독후감부터 나만의 책 쓰기까지 한곳에. 계정도 서버도 없이 글은 내 휴대폰에만 저장되는 평생의 서재입니다. 생각이 머무는 글쓰기 앱 Indwell(인드웰).",
+ "url": "https://indwell.kr/",
+ "image": "https://indwell.kr/img/og-v2.jpg",
+ "applicationCategory": "LifestyleApplication",
+ "operatingSystem": "iOS",
+ "inLanguage": "ko",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "KRW"
+ },
+ "downloadUrl": "https://apps.apple.com/app/id6810987473",
+ "publisher": {
+  "@type": "Organization",
+  "name": "인드웰",
+  "url": "https://indwell.kr/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "휴대폰을 바꾸면 글은 어떻게 옮기나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "내 서재의 서재 정리 → 백업에서 백업 파일을 내보낸 뒤, 새 휴대폰의 Indwell에서 그 파일을 가져오면 됩니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "앱을 지우면 글도 사라지나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네. 글은 휴대폰 안에만 저장되기 때문에 앱을 지우면 함께 사라집니다. 지우기 전에 꼭 백업 파일을 내보내 개인 드라이브나 클라우드에 보관해 주세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "개발자가 제 글을 볼 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "볼 수 없습니다. 계정도 서버도 없어서 글이 휴대폰 밖으로 나가지 않습니다. 로그인 기능을 별도로 넣지 않았기에 개인정보나 비밀한 내용 등이 외부로 유출될 일이 없습니다. 자유롭게 이용하실 개인 공간으로 여기시면 되겠습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "작성창과 읽기 전용이 왜 따로 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "작성창은 사용자가 글을 쓰는 것에 집중할 수 있게 고안된 곳이며, ‘읽기 전용’은 읽는 것에 집중할 수 있도록 고안된 기능입니다. 이 둘을 서로 직접적으로 오가지는 않지만 나중에 수정에 필요한 부분을 놓치지 않기 위해 읽기 전용 기능에도 단어별 마킹 기능을 구현해 놓았습니다."
+   }
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;500;600&display=swap">
@@ -503,6 +573,7 @@
       </ul>
     </div>
   </section>
+  <!-- ★ 이 구역의 질문·답을 고치면 머리말(head)의 FAQPage 꼬리표도 같은 글로 고칠 것 -->
   <section id="faq" class="quiet">
     <div class="wrap split">
       <div>
