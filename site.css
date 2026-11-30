@@ -265,6 +265,21 @@ h2 { font-size: clamp(24px, 5.6vw, 32px); line-height: 1.45; margin-top: 10px; }
 .g-em { margin-top: 16px; padding-left: 14px; border-left: 3px solid #8D6E63; font-weight: 600; }
 .g-rule { border: 0; border-top: 1px solid var(--rule); margin: 36px 0 8px; }
 .g-end { display: block; height: 32px; width: auto; margin: 28px auto 0; }
+/* ── 사용 설명서 독립 페이지(guide/ — tools/build-guide.js가 만든다). 글 모양은 위 .g-* 를 그대로 쓰고, 여기엔 페이지 틀만 둔다 ── */
+.doc-top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px; }
+.doc-top img { display: block; height: 40px; width: auto; }
+.doc-top a { font-size: 15px; color: var(--ink-dim); text-decoration: none; }
+.doc-top a:hover { color: var(--ink); }
+.g-page { overflow: visible; max-width: 720px; margin-inline: auto; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }   /* 창(.guide) 안에서와 같은 종이 카드 */
+.g-page > .g-h:first-child { margin-top: 8px; font-size: 22px; }   /* 장 페이지의 제목(h1) */
+.g-toc { list-style: none; padding: 0; margin: 16px 0 0; border-top: 1px solid var(--rule); }
+.g-toc li { border-bottom: 1px solid var(--rule); }
+.g-toc a { display: block; padding: 14px 2px; text-decoration: none; }
+.g-toc a:hover { color: var(--gold); }
+.g-nav { display: flex; justify-content: space-between; gap: 16px; max-width: 720px; margin: 20px auto 56px; font-size: 15px; }
+.g-nav a { color: var(--ink-dim); text-decoration: none; }
+.g-nav a:hover { color: var(--ink); }
+.g-nav .next { margin-left: auto; text-align: right; }
 
 /* ── 맨 아래 ───────────────────────────────────────── */
 footer { border-top: 1px solid var(--rule); padding-block: 40px 56px; font-size: 14px; color: var(--ink-dim); }
