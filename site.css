@@ -268,18 +268,51 @@ h2 { font-size: clamp(24px, 5.6vw, 32px); line-height: 1.45; margin-top: 10px; }
 /* ── 사용 설명서 독립 페이지(guide/ — tools/build-guide.js가 만든다). 글 모양은 위 .g-* 를 그대로 쓰고, 여기엔 페이지 틀만 둔다 ── */
 .doc-top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px; }
 .doc-top img { display: block; height: 40px; width: auto; }
-.doc-top a { font-size: 15px; color: var(--ink-dim); text-decoration: none; }
-.doc-top a:hover { color: var(--ink); }
+/* 이동 단추(오른쪽 위 '돌아가기' .back, 설명서 아래 앞·뒤 장 .g-nav a) — 글자만 두지 않는다. 공통은 뼈대와 화살표뿐이고 모양은 각자 아래에서 정한다 */
+.doc-top .back, .g-nav a { display: flex; align-items: center; text-decoration: none; transition: border-color .2s, background-color .2s, color .2s; }
+.doc-top .back::before, .g-nav .prev::before, .g-nav .next::after { flex: none; font-family: var(--latin); }
+.doc-top .back::before, .g-nav .prev::before { content: "←"; color: var(--gold); }
+.g-nav .next::after { content: "→"; color: #E2C28B; }
+.doc-top .back { gap: 8px; padding: 8px 16px 8px 13px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--ink); font-size: 14px; line-height: 1.4; white-space: nowrap; }
+.doc-top .back:hover { border-color: var(--gold); background: #FBF5EC; }
 .g-page { overflow: visible; max-width: 720px; margin-inline: auto; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }   /* 창(.guide) 안에서와 같은 종이 카드 */
 .g-page > .g-h:first-child { margin-top: 8px; font-size: 22px; }   /* 장 페이지의 제목(h1) */
 .g-toc { list-style: none; padding: 0; margin: 16px 0 0; border-top: 1px solid var(--rule); }
 .g-toc li { border-bottom: 1px solid var(--rule); }
 .g-toc a { display: block; padding: 14px 2px; text-decoration: none; }
 .g-toc a:hover { color: var(--gold); }
-.g-nav { display: flex; justify-content: space-between; gap: 16px; max-width: 720px; margin: 20px auto 56px; font-size: 15px; }
-.g-nav a { color: var(--ink-dim); text-decoration: none; }
-.g-nav a:hover { color: var(--ink); }
-.g-nav .next { margin-left: auto; text-align: right; }
+/* 앞·뒤 장: 위의 본문 카드와 같은 상자를 또 두지 않는다. 다음 장 = 짙은 먹색 단추(가야 할 곳, '앱 받기'와 같은 말투), 이전 장 = 테만 있는 가벼운 단추.
+   크기는 제목 길이만큼만 — 왼쪽 끝과 오른쪽 끝에 하나씩 놓인다. */
+.g-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 720px; margin: 24px auto 64px; font-size: 14px; line-height: 1.5; }
+.g-nav a { gap: 10px; max-width: calc(50% - 6px); padding: 11px 20px; border: 1px solid transparent; border-radius: 24px; }
+.g-nav .prev { padding-left: 16px; border-color: var(--rule); color: var(--ink-dim); }
+.g-nav .prev:hover { border-color: var(--gold); color: var(--ink); }
+.g-nav .next { margin-left: auto; padding-right: 16px; background: var(--ink); color: var(--card); font-weight: 500; box-shadow: 0 10px 24px -14px rgba(59, 42, 32, .55); }
+.g-nav .next:hover { background: #2B1E16; }
+@media (max-width: 560px) {
+  /* 좁은 화면: 한 줄에 하나씩, 다음 장을 위에 */
+  .g-nav { flex-direction: column-reverse; align-items: stretch; }
+  .g-nav a { max-width: none; justify-content: center; text-align: center; }
+  .g-nav .next { margin-left: 0; }   /* 넓은 화면의 '오른쪽 끝으로 밀기'를 풀어야 두 단추가 같은 폭이 된다 */
+}
+/* 기능별 소개 페이지(diary/ 등 — 글은 pages/pages.js)에서만 쓰는 것: 앱 화면 그림, 스토어 단추, 그리고 첫 화면 장면 끝의 '더 알아보기' 줄 */
+/* 앱 화면 그림: 틀은 첫 화면의 아이폰 테두리(.phone .bezel)를 그대로 쓰고, 여기서는 크기와 자리만 정한다.
+   (.phone.g-shot으로 적는 까닭 — 좁은 화면에서 .phone의 폭 160px 규칙보다 앞서야 한다) */
+.phone.g-shot { width: min(250px, 68%); margin: 28px auto 8px; }
+/* 여러 장을 한 줄로: 넓은 화면은 나란히, 좁은 화면은 한 장씩 옆으로 넘겨 본다 */
+.g-shots { display: flex; justify-content: center; gap: 14px; margin: 28px 0 8px; }
+.g-shots .phone.g-shot { flex: none; width: calc((100% - 28px) / 3); max-width: 210px; margin: 0; }
+@media (max-width: 560px) {
+  /* 카드 가장자리까지 넘겨지도록 카드 안쪽 여백(.g-body)만큼 밖으로 내고, 아래에는 그림자 자리를 둔다 */
+  .g-shots { justify-content: flex-start; margin-inline: calc(-1 * clamp(20px, 5vw, 48px)); margin-bottom: -30px; padding: 0 clamp(20px, 5vw, 48px) 44px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .g-shots::-webkit-scrollbar { display: none; }
+  .g-shots .phone.g-shot { width: 62%; max-width: none; scroll-snap-align: center; }
+}
+.g-page .faq { margin-top: 14px; }
+.g-stores { justify-content: center; margin-top: 44px; }
+.more { margin-top: 28px; font-size: 15px; text-align: center; }
+.more { scroll-margin-top: 55vh; }   /* 소개 페이지의 '첫 화면' 단추로 돌아올 때, 이 줄이 화면 아래쪽에 오고 그 위의 앱 화면이 함께 보이게 */
+.more a { text-underline-offset: 4px; }
 
 /* ── 맨 아래 ───────────────────────────────────────── */
 footer { border-top: 1px solid var(--rule); padding-block: 40px 56px; font-size: 14px; color: var(--ink-dim); }

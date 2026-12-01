@@ -1,6 +1,8 @@
 // 웹사이트 그림 만들기 — 원본 그림을 웹용 크기로 줄여 AVIF(가벼운 형식) + JPEG(옛 브라우저용 예비)로 저장한다.
 // 그림을 바꾸거나 더하면 아래 목록만 고치고 다시 실행한다:
 //   swift tools/build-images.swift
+// 앱 화면 몇 장만 만들 때는 웹 이름을 붙인다(통째로 돌리면 다른 그림도 전부 원본으로 다시 덮인다):
+//   swift tools/build-images.swift past-today-1 journal-gallery
 // 원본 위치(기본값):
 //   GPT 그림   = ~/Downloads/개발./인드웰 웹사이트 그림 재료/GPT가 만든 그림 (여기에 저장)/<번호>.png
 //   실제 앱 화면 = ~/Downloads/개발./인드웰 웹사이트 그림 재료/실제 앱 화면/<이름>.png
@@ -42,6 +44,11 @@ let appShots: [(String, String)] = [
   ("04a_독후감 목록", "review-list"), ("04b_독후감 데미안 1·2차", "review-book"),
   ("05b_돌아온 글 (팝업)", "returned-popup"),
   ("06a_일기장 (돌아온 일기·달력)", "journal-home"), ("06b_일기 쓰기", "journal-entry"),
+  // 기능별 소개 페이지(diary/ · book-report/)에만 쓰는 화면 — 사용자가 찍은 것(2026-12-02).
+  // 07d는 원본에서 11월 24일 칸(남의 전화번호·이름이 보이는 문자 화면)만 흐리게 한 사본이다.
+  ("07a_과거의 오늘 (맨 위 2025)", "past-today-1"), ("07b_과거의 오늘 (2024·2023)", "past-today-2"), ("07c_과거의 오늘 (맨 아래 2022)", "past-today-3"),
+  ("07d_쌓여간 날들 (24일 칸 흐림)", "journal-gallery"),
+  ("08a_독후감 목록 (표지)", "review-covers"), ("08b_독후감 데미안 2·3차", "review-rounds"),
 ]
 
 func load(_ path: String) -> CGImage {
@@ -52,7 +59,11 @@ func load(_ path: String) -> CGImage {
 
 // 폭 w로 줄임(작으면 그대로). flatten = 투명한 곳을 바탕색으로 채움(JPEG용)
 func resized(_ img: CGImage, width w: Int, flatten: Bool = false) -> CGImage {
-  let tw = min(w, img.width), th = Int((Double(img.height) * Double(tw) / Double(img.width)).rounded())
+  let tw = min(w, img.width)
+  var th = Int((Double(img.height) * Double(tw) / Double(img.width)).rounded())
+  // ★ 세로는 반드시 짝수로. 맥이 만드는 AVIF는 조각(512칸)을 이어 붙인 방식인데, 크롬 계열은 그 방식에서
+  //   전체 크기가 홀수면 그림을 아예 못 그린다(사파리만 보임). 앱 화면 900×1957이 그래서 크롬에서 비어 있었다(2026-12-02).
+  th -= th % 2
   let ctx = CGContext(data: nil, width: tw, height: th, bitsPerComponent: 8, bytesPerRow: 0,
                       space: CGColorSpace(name: CGColorSpace.sRGB)!,
                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
@@ -77,6 +88,23 @@ func out(_ dir: String) -> String {
 let avif = UTType("public.avif")!
 let scenes = out("scenes"), app = out("app"), covers = out("covers")
 
+// 실제 앱 화면: 폭 900 (휴대폰 틀 안에서 선명하게). only가 비어 있으면 전부, 아니면 그 이름만.
+func makeAppShots(only: Set<String> = []) {
+  for (file, name) in appShots where only.isEmpty || only.contains(name) {
+    let img = load("\(appShotDir)/\(file).png")
+    save(resized(img, width: 900), "\(app)/\(name).avif", avif, quality: 0.8)
+    save(resized(img, width: 900, flatten: true), "\(app)/\(name).jpg", .jpeg, quality: 0.82)
+  }
+}
+let only = Set(CommandLine.arguments.dropFirst())
+if !only.isEmpty {
+  let unknown = only.subtracting(appShots.map { $0.1 })
+  if !unknown.isEmpty { fatalError("목록에 없는 앱 화면 이름: \(unknown.sorted())") }
+  makeAppShots(only: only)
+  print("완료: 앱 화면 \(only.count)장만")
+  exit(0)
+}
+
 // 가로 그림: 1536(넓은 화면·휴대폰 자르기용) + 960(작은 창) AVIF, 1536 JPEG 예비
 for (n, name) in landscape {
   let img = load("\(gptDir)/\(n).png")
@@ -90,12 +118,7 @@ for (n, name) in portrait {
   save(resized(img, width: 1024), "\(scenes)/\(name)-1024.avif", avif, quality: 0.82)
   save(resized(img, width: 1024, flatten: true), "\(scenes)/\(name).jpg", .jpeg, quality: 0.8)
 }
-// 실제 앱 화면: 폭 900 (휴대폰 틀 안에서 선명하게)
-for (file, name) in appShots {
-  let img = load("\(appShotDir)/\(file).png")
-  save(resized(img, width: 900), "\(app)/\(name).avif", avif, quality: 0.8)
-  save(resized(img, width: 900, flatten: true), "\(app)/\(name).jpg", .jpeg, quality: 0.82)
-}
+makeAppShots()
 // 앱 표지: 일기장 9 + 독후감 4, 폭 480 (일기장은 모서리가 투명 → AVIF는 투명 유지, JPEG는 바탕색으로 채움)
 for i in 1...9 {
   let img = load("\(coverDir)/diary_0\(i).png")

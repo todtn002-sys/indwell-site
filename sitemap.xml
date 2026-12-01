@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 이 파일은 tools/build-guide.js가 만든다. 직접 고치지 말 것 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://indwell.kr/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/start/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/desk/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/library/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/fragment/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/auto-close/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/returned/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/book/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/reading/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/diary/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/book-report/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/archive-search/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/delete/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/backup/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/private/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://indwell.kr/guide/subscription/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://indwell.kr/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/diary/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/book-report/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/writing/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/private/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/start/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/desk/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/library/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/fragment/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/auto-close/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/returned/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/book/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/reading/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/diary/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/book-report/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/archive-search/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/delete/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/backup/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/private/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://indwell.kr/guide/subscription/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://indwell.kr/terms/</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://indwell.kr/privacy/</loc><lastmod>2026-11-22</lastmod></url>
 </urlset>

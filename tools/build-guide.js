@@ -1,9 +1,10 @@
 // 앱의 사용 설명서(src/screens/settings/UserGuideScreen.tsx의 BLOCKS)를 읽어 세 가지를 만든다.
 //   ① index.html의 <!-- GUIDE:START --> ~ <!-- GUIDE:END --> 사이(첫 화면의 '사용법' 창)
 //   ② guide/index.html(목차) + guide/<주소>/index.html(장마다 한 페이지) — 검색에 걸리게 하는 독립 페이지
-//   ③ sitemap.xml(검색 엔진에 주는 페이지 목록)
+//   ③ <주소>/index.html — 기능별 소개 페이지(일기장·독후감 등). 글은 pages/pages.js 한 곳
+//   ④ sitemap.xml(검색 엔진에 주는 페이지 목록)
 // 앱 설명서를 고친 뒤 이 파일을 다시 실행하면 홈페이지 전부가 같은 글이 된다(원문은 앱 한 곳).
-// guide/ 안의 파일과 sitemap.xml은 직접 고치지 말 것 — 다시 실행하면 덮어쓴다.
+// guide/ 안의 파일, 소개 페이지 폴더(diary/ 등), sitemap.xml은 직접 고치지 말 것 — 다시 실행하면 덮어쓴다.
 // 실행: node tools/build-guide.js <Indwell 앱 폴더>
 const fs = require('fs');
 const path = require('path');
@@ -97,7 +98,7 @@ const describe = (body) => {
 };
 
 // 페이지 한 장. depth = guide/ 는 1, guide/<주소>/ 는 2
-const page = ({ depth, url, title, desc, crumbs, top, main }) => {
+const page = ({ depth, url, title, desc, crumbs, top, main, moreLd = [] }) => {
   const p = '../'.repeat(depth);
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
   return `<!doctype html>
@@ -118,7 +119,7 @@ const page = ({ depth, url, title, desc, crumbs, top, main }) => {
 <meta property="og:image" content="${SITE}img/og-v2.jpg">
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+${[ld, ...moreLd].map((x) => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap">
@@ -161,7 +162,7 @@ write('guide/index.html', page({
   title: 'Indwell(인드웰) 사용 설명서',
   desc: `Indwell(인드웰) 사용 설명서${version ? ' ' + version : ''}. 책상과 서재, 단상과 책, 일기와 독후감, 백업과 구독까지 ${chapters.length}장으로 안내합니다.`,
   crumbs: [home2, guide2],
-  top: (p) => `<a href="${p}">첫 화면</a>`,
+  top: (p) => `<a class="back" href="${p}">첫 화면</a>`,
   main: (p) => `<article class="g-body g-page">
 ${intro.map((b) => render(b, p, 'h1')).join('\n')}
 <h2 class="g-h">목차</h2>
@@ -180,21 +181,65 @@ chapters.forEach((c, i) => {
     title: `${c.name} — Indwell(인드웰) 사용 설명서`,
     desc: describe(c.body),
     crumbs: [home2, guide2, [c.name, url]],
-    top: (p) => `<a href="${p}guide/">사용 설명서 목차</a>`,
+    top: (p) => `<a class="back" href="${p}guide/">사용 설명서 목차</a>`,
     main: (p) => `<article class="g-body g-page">
 <h1 class="g-h">${inline(c.title)}</h1>
 ${c.body.map((b) => render(b, p, 'h2')).join('\n')}
 </article>
-<nav class="g-nav" aria-label="앞뒤 장">
-  ${prev ? `<a class="prev" href="../${prev.slug}/">← ${inline(prev.title)}</a>` : `<a class="prev" href="../">← 목차</a>`}
-  ${next ? `<a class="next" href="../${next.slug}/">${inline(next.title)} →</a>` : `<a class="next" href="../">목차 →</a>`}
+<nav class="g-nav" aria-label="앞뒤 장"><!-- 화살표는 site.css가 붙인다(.prev 앞 ←, .next 뒤 →) -->
+  ${prev ? `<a class="prev" href="../${prev.slug}/">${inline(prev.title)}</a>` : `<a class="prev" href="../">목차</a>`}
+  ${next ? `<a class="next" href="../${next.slug}/">${inline(next.title)}</a>` : `<a class="next" href="../">목차</a>`}
 </nav>`,
   }));
 });
 
-// ③ sitemap.xml — 설명서 쪽은 만든 날짜, 약관·처리방침은 시행일(바뀌면 아래 날짜를 고칠 것)
+// ③ 기능별 소개 페이지 — 글은 pages/pages.js. 그림은 첫 화면이 쓰는 앱 화면(img/app/)을 그대로 쓴다.
+// ★ 스토어 단추는 여기 한 곳. 구글 플레이에 출시되면 아래 '곧 출시' 줄을 스토어 링크로 바꿀 것(첫 화면 index.html의 두 곳도 함께).
+const STORES = `<div class="stores g-stores">
+  <a class="store primary" href="https://apps.apple.com/app/id6810987473" target="_blank" rel="noopener">App Store에서 받기</a>
+  <span class="store soon" aria-disabled="true">Google Play · 곧 출시</span>
+</div>`;
+const features = require('../pages/pages.js');
+const plainText = (s) => plain(s);
+// ★ img/app/의 그림을 바꾸면 아래 번호를 올릴 것(안 올리면 이미 본 사람에게는 옛 그림이 계속 보인다).
+const SHOT_V = '3';
+// 앱 화면 그림은 첫 화면과 같은 아이폰 테두리(.phone > .bezel, site.css)에 넣는다 — 테두리 모양은 그 한 곳에서만 정한다.
+const shot = (name, alt, p) => `<figure class="phone g-shot"><div class="bezel"><picture><source type="image/avif" srcset="${p}img/app/${name}.avif?v=${SHOT_V}"><img src="${p}img/app/${name}.jpg?v=${SHOT_V}" alt="${attr(alt)}" loading="lazy" decoding="async"></picture></div></figure>`;
+const block = (b, p) => {
+  switch (b.type) {
+    case 'h': return `<h2 class="g-h">${inline(b.text)}</h2>`;
+    case 'p': return `<p class="g-p">${inline(b.text)}</p>`;
+    case 'em': return `<p class="g-em">${inline(b.text)}</p>`;
+    case 'shot': return shot(b.name, b.alt, p);
+    // 여러 장을 한 줄로(넓은 화면은 나란히, 좁은 화면은 옆으로 넘겨 본다 — 모양은 site.css의 .g-shots)
+    case 'shots': return `<div class="g-shots">\n${b.items.map(([name, alt]) => shot(name, alt, p)).join('\n')}\n</div>`;
+    case 'faq': return `<h2 class="g-h">자주 묻는 질문</h2>\n<div class="faq">\n${b.items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}\n</div>`;
+    case 'rel': return `<h2 class="g-h">함께 보기</h2>\n<ul class="g-toc">\n${b.items.map(([t, href]) => `<li><a href="${p}${href}">${esc(t)}</a></li>`).join('\n')}\n</ul>`;
+    default: throw new Error('모르는 블록: ' + b.type);
+  }
+};
+for (const f of features) {
+  const url = `${SITE}${f.slug}/`;
+  const faq = f.blocks.filter((b) => b.type === 'faq').flatMap((b) => b.items);
+  fs.rmSync(path.join(root, f.slug), { recursive: true, force: true });
+  write(`${f.slug}/index.html`, page({
+    depth: 1, url, title: f.title, desc: f.desc,
+    crumbs: [home2, [f.link, url]],
+    // 화면의 질문·답과 글자까지 같은 꼬리표(같은 원문에서 함께 만든다)
+    moreLd: faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [],
+    // 첫 화면의 맨 위가 아니라, 이 페이지로 들어온 '더 알아보기' 줄(index.html의 id="more-<주소>")로 돌아간다
+    top: (p) => `<a class="back" href="${p}#more-${f.slug}">첫 화면</a>`,
+    main: (p) => `<article class="g-body g-page">
+<h1 class="g-h">${inline(f.h1)}</h1>
+${f.blocks.map((b) => block(b, p)).join('\n')}
+${STORES}
+</article>`,
+  }));
+}
+
+// ④ sitemap.xml — 만든 페이지는 만든 날짜, 약관·처리방침은 시행일(바뀌면 아래 날짜를 고칠 것)
 const today = new Date().toISOString().slice(0, 10);
-const urls = [[SITE, today], [guideUrl, today], ...chapters.map((c) => [`${guideUrl}${c.slug}/`, today]), [SITE + 'terms/', '2026-11-22'], [SITE + 'privacy/', '2026-11-22']];
+const urls = [[SITE, today], ...features.map((f) => [`${SITE}${f.slug}/`, today]), [guideUrl, today], ...chapters.map((c) => [`${guideUrl}${c.slug}/`, today]), [SITE + 'terms/', '2026-11-22'], [SITE + 'privacy/', '2026-11-22']];
 fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <!-- 이 파일은 tools/build-guide.js가 만든다. 직접 고치지 말 것 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -202,4 +247,4 @@ ${urls.map(([loc, mod]) => `  <url><loc>${loc}</loc><lastmod>${mod}</lastmod></u
 </urlset>
 `);
 
-console.log(`블록 ${blocks.length}개 → 첫 화면 창, 독립 페이지 ${chapters.length + 1}장, sitemap.xml ${urls.length}줄`);
+console.log(`블록 ${blocks.length}개 → 첫 화면 창, 설명서 페이지 ${chapters.length + 1}장, 소개 페이지 ${features.length}장, sitemap.xml ${urls.length}줄`);
