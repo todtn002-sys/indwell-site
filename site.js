@@ -304,17 +304,21 @@ var inkReady = (function () {
 
 // ── 하루 시간 단추 ──
 // 첫 화면을 지나면 아래에 떠오르고, 화면 가운데를 지난 마지막 장면의 시각에 불이 들어온다. 맨 아래(footer)에서는 숨는다.
+// 읽으며 아래로 내리는 동안에는 숨고 위로 올리면 다시 나온다 — 늘 떠 있으면 본문 아랫줄을 가렸다(2026-12-02).
 // (움직임 줄이기 설정에서도 길잡이로 쓰인다)
 (function () {
   var bar = document.querySelector('.timebar');
   var links = [].slice.call(bar.querySelectorAll('a'));
   var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   var hero = document.querySelector('.hero'), foot = document.querySelector('footer'), night = document.getElementById('s5'), dawn = document.querySelector('.quiet'), sticky = document.querySelector('.stickybar');
+  var lastY = scrollY, goingDown = false;
   onScroll(function () {
     var vh = innerHeight, cur = -1;
     targets.forEach(function (t, i) { if (t.getBoundingClientRect().top <= vh * .5) cur = i; });
     links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    bar.classList.toggle('show', hero.getBoundingClientRect().bottom < vh * .55 && foot.getBoundingClientRect().top > vh - 40);
+    // 8px 넘게 움직였을 때만 방향을 바꾼다(아이폰 끝에서 튕기는 작은 흔들림으로 깜빡이지 않게)
+    if (Math.abs(scrollY - lastY) > 8) { goingDown = scrollY > lastY; lastY = scrollY; }
+    bar.classList.toggle('show', !goingDown && hero.getBoundingClientRect().bottom < vh * .55 && foot.getBoundingClientRect().top > vh - 40);
     var dark = night.getBoundingClientRect().top < vh * .5 && dawn.getBoundingClientRect().top > vh * .5;   // 밤 장면~앱 받기 동안만: 시간 버튼·메뉴 띠가 함께 바뀐다
     bar.classList.toggle('dark', dark);
     sticky.classList.toggle('dark', dark);
