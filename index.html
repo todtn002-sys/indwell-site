@@ -97,8 +97,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;500;600&display=swap">
 <link rel="preload" href="fonts/indwell-title-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261202k">
-<script src="site.js?v=20261202a" defer></script>
+<link rel="stylesheet" href="site.css?v=20261202l">
+<script src="site.js?v=20261202b" defer></script>
 <!-- 움직임을 쓸지 정하는 단 한 곳: 기기의 '움직임 줄이기'가 꺼져 있을 때만 .motion을 붙인다.
      그림이 그려지기 전에 정해야 멈춘 화면이 잠깐 보였다 바뀌는 깜빡임이 없다. 나머지 판단은 모두 이 표시를 따른다 -->
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
@@ -194,6 +194,15 @@
 </header>
 
 <main>
+  <!-- ── 30초 소개 영상: 첫 화면 다음, 앱 화면 3대 앞(광고를 보고 온 사람이 한 번 내리면 보게).
+       화면에 보일 때만 소리 없이 반복 재생(site.js '소개 영상'), 소리는 재생 단추 줄(controls)에서 켠다. preload="none" — 보이기 전엔 받지 않는다.
+       원본 = 사용자의 '찐막 홍보영상.mp4'(1080×1920) → video/promo.mp4 720×1280·약 5.5MB로 줄임. 유튜브로 붙이지 않는다(방문자 정보가 밖으로 나감) ── -->
+  <section class="promo">
+    <div class="wrap">
+      <video class="promo-video" src="video/promo.mp4" poster="video/promo-poster.jpg" width="720" height="1280" muted loop playsinline controls preload="none" aria-label="Indwell 30초 소개 영상"></video>
+    </div>
+  </section>
+
   <!-- ── 세 걸음: 처음 보는 사람이 앱의 흐름(지금 적고 → 키우고 → 다시 만난다)을 실제 화면으로 먼저 보게 ── -->
   <section class="steps">
     <div class="wrap phones" data-enter>

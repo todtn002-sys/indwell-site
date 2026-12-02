@@ -451,3 +451,52 @@ if (MOTION) (function () {
     history.replaceState(null, '', id);
   });
 })();
+
+// ── 세 가지 글 카드 줄: 천천히 오른쪽 끝까지 갔다가 왼쪽으로 돌아오기를 되풀이 ──
+// 휴대폰처럼 카드가 화면을 넘칠 때만, 줄이 화면에 보이는 동안만 움직인다. 방문자가 손대면(누르기·휠) 그 자리에서 멈추고 다시 움직이지 않는다.
+// 움직이는 동안은 맞춰 멈춤(scroll-snap)을 꺼 둔다 — 켜 두면 조금씩 옮길 때마다 카드가 제자리로 튕겨 돌아간다. 멈출 때 다시 켠다.
+// 대상은 첫 줄(포스트잇·단상·책)만. 일기·독후감 줄은 넘치는 폭이 작아 뺐다(2026-12-02)
+if (MOTION) (function () {
+  var row = document.querySelector('.intro .pillars'), SPEED = 20, REST = 2000;   // 1초에 20px, 양 끝에서 2초 쉼
+  if (!row) return;
+  var x = 0, dir = 1, restUntil = 0, last = 0, visible = false, stopped = false, raf = 0;
+  function step(t) {
+    raf = 0;
+    if (stopped || !visible) return;
+    var max = row.scrollWidth - row.clientWidth;
+    if (max > 1) {   // 넓은 화면(가로 세 칸)에서는 넘치지 않아 움직일 것이 없다
+      row.style.scrollSnapType = 'none';
+      if (t >= restUntil) {
+        x += dir * SPEED * Math.min(t - last, 50) / 1000;   // 50ms 넘게 걸린 프레임(탭 전환 등)은 50ms로 셈 — 돌아왔을 때 휙 건너뛰지 않게
+        if (x >= max || x <= 0) { x = x >= max ? max : 0; dir = -dir; restUntil = t + REST; }
+        row.scrollLeft = x;   // x는 소수까지 따로 쌓는다(scrollLeft는 정수로 깎일 수 있어 그걸로 쌓으면 제자리걸음)
+      }
+    }
+    last = t;
+    raf = requestAnimationFrame(step);
+  }
+  function stop() { stopped = true; row.style.scrollSnapType = ''; if (raf) cancelAnimationFrame(raf); raf = 0; }
+  ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) { row.addEventListener(ev, stop, { passive: true, once: true }); });
+  new IntersectionObserver(function (es) {
+    visible = es[0].isIntersecting;
+    // 보이기 시작하면 2초 쉬었다 출발(카드가 아래에서 떠오르는 연출이 끝나도록). 화면 밖으로 나갔다 오면 멈췄던 자리에서 이어 간다
+    if (visible && !stopped && !raf) { x = row.scrollLeft; last = performance.now(); restUntil = last + REST; raf = requestAnimationFrame(step); }
+  }, { threshold: .5 }).observe(row);
+})();
+
+// ── 소개 영상(첫 화면 다음): 화면에 보이는 동안만 소리 없이 재생, 벗어나면 멈춤 ──
+// preload="none"이라 처음 보일 때 받기 시작한다. '동작 줄이기'면 이 묶음이 돌지 않아 저절로 재생하지 않는다(재생 단추로 직접).
+// 방문자가 재생 단추 줄로 직접 멈추면 그 뒤로는 저절로 다시 틀지 않는다(직접 다시 틀면 풀림).
+// 저절로 멈출 때는 auto 표시를 먼저 세워, 뒤따라 오는 pause 알림을 '방문자가 멈춤'으로 오해하지 않게 한다.
+if (MOTION) (function () {
+  var v = document.querySelector('.promo-video');
+  if (!v) return;
+  var userPaused = false, auto = false;
+  v.addEventListener('pause', function () { if (!auto) userPaused = true; auto = false; });
+  v.addEventListener('play', function () { userPaused = false; });
+  new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) {
+      if (!userPaused && v.paused) { var p = v.play(); if (p) p.catch(function () {}); }   // 저전력 모드 등으로 막히면 표지 그림과 재생 단추가 그대로 남는다
+    } else if (!v.paused) { auto = true; v.pause(); }
+  }, { threshold: .5 }).observe(v);
+})();

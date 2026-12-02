@@ -260,6 +260,10 @@ h2 { font-size: clamp(24px, 5.6vw, 32px); line-height: 1.45; margin-top: 10px; }
 .faq summary::after { content: "＋"; color: var(--ink-dim); }
 .faq details[open] summary::after { content: "－"; }
 .faq details p { margin-top: 10px; color: var(--ink-dim); font-size: 15px; max-width: 34em; }
+/* 30초 소개 영상(첫 화면 다음): 세로 영상 하나를 가운데에 둥근 카드로. 크기는 영상 파일의 width·height 비율(9:16)을 따른다.
+   폭 = 화면의 78%, 최대 340px — 휴대폰에서 한 화면에 영상 전체가 들어오게. 그림자는 아래 앱 화면 틀(.phone .bezel)과 같은 결 */
+.promo { padding-block: 48px 0; }
+.promo-video { display: block; width: min(78%, 340px); height: auto; margin-inline: auto; border-radius: 24px; background: var(--card); box-shadow: 0 24px 50px rgba(59,42,32,.22); }
 /* 세 걸음: 실제 앱 화면 셋을 한 줄로 작게, 사이에 → */
 .steps { padding-block: 56px 8px; }
 .steps .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); justify-content: center; gap: 28px; margin-top: 0; }
