@@ -97,7 +97,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;500;600&display=swap">
 <link rel="preload" href="fonts/indwell-title-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20261202i">
+<link rel="stylesheet" href="site.css?v=20261202j">
 <script src="site.js?v=20261201b" defer></script>
 <!-- 움직임을 쓸지 정하는 단 한 곳: 기기의 '움직임 줄이기'가 꺼져 있을 때만 .motion을 붙인다.
      그림이 그려지기 전에 정해야 멈춘 화면이 잠깐 보였다 바뀌는 깜빡임이 없다. 나머지 판단은 모두 이 표시를 따른다 -->
@@ -123,8 +123,9 @@
     </div>
   </div>
 </nav>
-<!-- 따라오는 메뉴 띠 — 내용은 site.js가 맨 위 메뉴를 복사해 채운다 -->
-<div class="stickybar" aria-hidden="true"><div class="wrap"></div></div>
+<!-- 따라오는 메뉴 띠 — 왼쪽 로고(금빛 아치 + Indwell)만 여기 두고, 메뉴·단추는 site.js가 맨 위 메뉴를 복사해 로고 뒤에 붙인다.
+     남색 띠 + 금빛 아치 = 앱 아이콘 모습(모양은 site.css .sb-brand) -->
+<div class="stickybar" aria-hidden="true"><div class="wrap"><a class="sb-brand" href="#top"><svg viewBox="0 0 15 20" aria-hidden="true"><path d="M2 19.5V9C2 5 4.4 2.3 7.5 1 10.6 2.3 13 5 13 9v10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 8.6l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="currentColor"/></svg>Indwell</a></div></div>
 <!-- 밤이 내려앉는 막: 장면 5(21:00)에 가까워질수록 site.js가 짙게 한다(움직임을 줄인 화면에서는 쓰지 않음) -->
 <div class="nightfall" aria-hidden="true"></div>
 <!-- 하루 시간 단추: 지금 보고 있는 장면의 시각에 불이 들어오고, 누르면 그 장면으로 간다 -->
@@ -380,8 +381,9 @@
       <picture><source type="image/avif" srcset="img/scenes/review-shelf-960.avif 960w, img/scenes/review-shelf-1536.avif 1536w" sizes="(min-width: 1100px) 1040px, 100vw"><img src="img/scenes/review-shelf.jpg" width="1536" height="1024" alt="책장에서 책 한 권을 꺼내는 손 — 몰입, 사피엔스, 넥서스, 총균쇠, 자본론이 꽂힌 책장" loading="lazy" decoding="async"></picture>
     </div>
     <div class="wrap phones" data-enter>
-      <figure class="phone"><div class="bezel"><picture><source type="image/avif" srcset="img/app/review-list.avif?v=4"><img src="img/app/review-list.jpg?v=4" alt="Indwell 독후감 목록 화면" loading="lazy" decoding="async"></picture></div><figcaption>독후감 목록</figcaption></figure>
-      <figure class="phone"><div class="bezel"><picture><source type="image/avif" srcset="img/app/review-book.avif?v=4"><img src="img/app/review-book.jpg?v=4" alt="Indwell 독후감 화면: 코스모스 1차·2차 독후감" loading="lazy" decoding="async"></picture></div><figcaption>한 권의 책, 여러 번의 독후감</figcaption></figure>
+      <!-- 독후감 소개 페이지(book-report/)와 같은 사진을 쓴다 — 사진을 새로 찍으면 두 곳 다 맞출 것 -->
+      <figure class="phone"><div class="bezel"><picture><source type="image/avif" srcset="img/app/review-covers.avif?v=3"><img src="img/app/review-covers.jpg?v=3" alt="Indwell 독후감 목록 화면: 읽은 책들이 표지 사진과 함께 놓인 모습" loading="lazy" decoding="async"></picture></div><figcaption>독후감 목록</figcaption></figure>
+      <figure class="phone"><div class="bezel"><picture><source type="image/avif" srcset="img/app/review-rounds.avif?v=3"><img src="img/app/review-rounds.jpg?v=3" alt="Indwell 독후감 화면: 한 권의 책 아래 1차·2차·3차 독후감이 차례로 이어진 모습" loading="lazy" decoding="async"></picture></div><figcaption>한 권의 책, 여러 번의 독후감</figcaption></figure>
     </div>
     <div class="wrap covers" data-enter aria-label="독후감 표지 네 가지">
       <picture><source type="image/avif" srcset="img/covers/review-1.avif"><img src="img/covers/review-1.jpg" width="480" height="696" alt="독후감 표지 1" loading="lazy" decoding="async"></picture>

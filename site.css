@@ -44,10 +44,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 /* 따라오는 메뉴 띠: 맨 위 메뉴가 화면 밖으로 나가면 위에서 내려온다(site.js가 .show를 붙임).
    내용은 맨 위 메뉴(.nav-right)를 그대로 복사해 쓰므로 메뉴는 맨 위 한 곳만 고치면 된다.
-   남색 = 앱 아이콘 밤하늘색 */
+   남색 = 앱 아이콘 밤하늘색. 왼쪽 금빛 아치 로고(.sb-brand, index.html 띠 안에 직접 둠)와 합쳐 앱 아이콘 모습이 된다 */
 .stickybar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--night);   /* 불투명이어야 아이폰 사파리가 시계 줄도 같은 색으로 칠한다(반투명이면 시계 줄이 오트밀로 떨어져 보였다, 2026-10-23) */ padding-top: env(safe-area-inset-top, 0px); transform: translateY(-100%); visibility: hidden; transition: transform .25s ease, visibility .25s; box-shadow: 0 6px 20px rgba(14,21,48,.25); }
 .stickybar.show { transform: none; visibility: visible; }
-.stickybar .wrap { display: flex; justify-content: flex-end; padding-block: 10px; }
+.stickybar .wrap { display: flex; justify-content: flex-end; align-items: center; padding-block: 10px; }
+/* 띠 왼쪽 로고: 금빛 아치 + Indwell. 누르면 맨 위로. margin-right: auto가 메뉴·단추를 오른쪽 끝으로 민다 */
+.sb-brand { margin-right: auto; display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--night-ink); font-family: var(--latin); font-size: 20px; font-weight: 500; letter-spacing: .04em; line-height: 1; }
+.sb-brand svg { width: 15px; height: 20px; flex: none; color: #E2A54B; }   /* 앱 아이콘 아치의 금빛(아이콘 그림을 보고 맞춘 근사값) */
 .stickybar .nav-right { display: flex; align-items: center; gap: 20px; }
 .stickybar .menu { display: flex; gap: 22px; border: 0; padding: 0; }
 .stickybar .menu a { color: var(--night-ink); }
@@ -63,7 +66,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .stickybar.dark .get { background: var(--night); color: var(--night-ink); }
 .stickybar.dark .share { color: var(--ink); border-color: var(--rule); }
 .stickybar.dark .share::after { background: var(--night); color: var(--night-ink); }
+.stickybar.dark .sb-brand { color: var(--ink); }
+.stickybar.dark .sb-brand svg { color: var(--gold); }   /* 오트밀 띠 위에서는 밝은 금빛이 묻혀서 짙은 금빛 */
 @media (prefers-reduced-motion: reduce) { .stickybar { transition: none; } }
+/* 휴대폰(600 미만): 띠에는 로고·앱 받기·공유만 한 줄로. 메뉴 셋까지 넣으면 폭 390 이하에서 '자주 묻는 질문'이 두 줄로 꺾였다(2026-12-02).
+   맨 위 메뉴는 그대로 보인다. 띠 메뉴에 항목을 더하면 600 이상에서 로고와 한 줄에 들어가는지 다시 잴 것 */
+@media (max-width: 599px) { .stickybar .menu { display: none; } }
 /* 맨 위 줄. 화면 폭마다 로고 크기를 정해 두어 메뉴와 부딪히지 않게 함:
    600 미만(휴대폰) = 1줄: 로고·앱 받기 / 2줄: 메뉴
    600 이상 = 한 줄: 로고 왼쪽, 메뉴·앱 받기 오른쪽 */
