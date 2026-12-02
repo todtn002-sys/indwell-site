@@ -187,6 +187,18 @@ html.ov-ready .pasted { visibility: visible; }
 /* 세 가지 글 아래의 두 번째 묶음(일기·독후감): 같은 칸 모양, 위에 여백과 작은 제목 */
 .pillars-title { font-family: var(--title); font-weight: 400; font-size: clamp(22px, 5vw, 28px); margin-top: 88px; }
 .pillars-title + .pillars { margin-top: 28px; }
+/* 820 미만(휴대폰·좁은 화면): 칸들을 옆으로 넘기는 카드 한 줄로. 세로로 쌓으면 이 구역만 약 3화면이라 설명서처럼 읽혔다(2026-12-02).
+   문장·순서는 그대로. 다음 카드 끝이 살짝 보이는 것이 '넘길 수 있다'는 표시다(카드 폭 78%).
+   줄은 .wrap 여백(20px)을 넘어 화면 끝까지 닿게 하고, 첫 카드는 다른 글과 같은 왼쪽 선에서 시작한다.
+   overflow-y: hidden — 카드가 아래에서 떠오르는 연출(.motion …[data-enter]) 동안 세로 스크롤 막대가 생기지 않게 */
+@media (max-width: 819px) {
+  .pillars { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+    margin-inline: -20px; padding: 0 20px 4px; border-top: 0; scrollbar-width: none; }
+  .pillars::-webkit-scrollbar { display: none; }
+  .pillar { flex: 0 0 min(78%, 320px); scroll-snap-align: start; align-content: start; padding: 22px 20px 24px;
+    background: var(--card); border: 1px solid var(--rule); border-radius: 14px; }
+  .pillar .emblem { width: 72px; height: 72px; }
+}
 
 /* ── 실제 앱 화면(휴대폰 틀) ─────────────────────────── */
 /* 틀만 그리고 화면은 실제 앱을 찍은 그림 그대로(1206×2622) */
