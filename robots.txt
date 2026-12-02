@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://indwell.kr/sitemap.xml
+#DaumWebMasterTool:df0dbf69560e1e36c12a6b7cb2544319d142d6475290761209fba919c0d878a9:oW+yrwCS+9DULdsqgYwCxw==
