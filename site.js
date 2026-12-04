@@ -18,6 +18,36 @@
   new IntersectionObserver(function (es) { setShown(!es[0].isIntersecting); }, { rootMargin: '-' + bar.offsetHeight + 'px 0px 0px 0px' }).observe(top);
 })();
 
+// ── '앱 받기' 도착 자리 ──
+// '앱 받기'(#get)는 마무리 구역의 문장·버튼으로 온다. 그 위 밤 사진 장면의 마지막 그림이 끝나는 경계가
+// 따라오는 띠 바로 밑에 오도록 도착 지점을 올린다 → 갈색 그림은 안 보이고 문장 위로 남색만 남는다(2026-12-04 사용자 지시).
+// 그림 크기가 화면 높이마다 달라서 숫자 하나로 못 정하고, 그 기기에서 '그림 끝 ~ 문장 칸' 거리를 잰다.
+// ★ 마무리 구역(#download)의 그림 구성을 바꾸면 이 계산이 맞는지 같이 볼 것. 시간 막대 '23:00'(#download)은 여기와 무관.
+(function () {
+  var get = document.getElementById('get');
+  var stick = document.querySelector('#download .seq-stick');
+  var bar = document.querySelector('.stickybar');
+  if (!get || !stick || !bar) return;
+  function fit() {
+    // 움직임을 끈 사람(.motion 없음)은 그림이 붙잡히지 않고 흘러가므로 잴 것이 없다 → 기본 도착(문장 바로 위)
+    if (getComputedStyle(stick).position !== 'sticky') { get.style.scrollMarginTop = ''; return; }
+    var frames = stick.querySelectorAll(':scope > .frame');
+    var last = frames[frames.length - 1], plate = last && last.querySelector('.plate');
+    if (!plate) return;
+    // 그림 끝 ~ 문장 칸 = (붙잡힌 틀 안에서 그림 아래 남는 높이) + (사진 장면 끝 ~ 문장 칸, 제목 위 여백 포함)
+    // 그림은 겹쳐 올 때 가운데를 축으로 살짝 커지므로(scale) 화면상 가운데 + 원래 높이의 반으로 그림 끝을 잡는다.
+    // (offsetTop은 휴대폰·PC 배치마다 기준 상자가 달라 쓰지 않는다 — PC에서 76px 어긋났다)
+    var pr = plate.getBoundingClientRect(), sr = stick.getBoundingClientRect();
+    var plateBottom = (pr.top + pr.bottom) / 2 + plate.offsetHeight / 2 - sr.top;
+    var gap = stick.clientHeight - plateBottom
+            + (get.getBoundingClientRect().top - stick.parentNode.getBoundingClientRect().bottom);
+    var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;   // site.css html의 scroll-padding-top
+    get.style.scrollMarginTop = Math.max(0, gap + bar.offsetHeight - pad) + 'px';
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+
 // ── 링크 공유 ──
 // 맨 위와 따라오는 띠의 공유 아이콘 둘 다. 공유 창이 있는 기기(휴대폰·맥 사파리)는 공유 창을 열고,
 // 없으면 주소를 복사해 '링크를 복사했어요'를 잠깐 보여 준다. 공유하는 주소는 언제나 첫 화면 한 곳.
@@ -447,6 +477,7 @@ if (MOTION) (function () {
     if (id !== '#top' && !el) return;
     e.preventDefault();
     var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    if (el) pad += parseFloat(getComputedStyle(el).scrollMarginTop) || 0;   // 브라우저 기본 이동처럼 도착칸의 scroll-margin도 따른다('앱 받기' #get이 씀)
     glide(el ? el.getBoundingClientRect().top + scrollY - pad : 0);
     history.replaceState(null, '', id);
   });
