@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>페이지를 찾을 수 없습니다 — Indwell</title>
+<!-- GitHub Pages가 없는 주소마다 이 파일을 보여 준다. 어느 깊이의 주소에서 열릴지 모르므로
+     그림·링크는 반드시 '/'로 시작하는 경로로 쓸 것('../' 금지 — 깊은 주소에서 깨진다). -->
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap">
+<style>
+  /* 색·글꼴은 약관(terms/index.html)과 같게 — 첫 페이지 색을 바꾸면 여기도 함께 */
+  :root {
+    --oat: #EFE3D6; --ink: #3B2A20; --ink-dim: #75604F; --rule: #D6C6B2; --card: #F6EEE4; --gold: #9A6B2A;
+    --serif: "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  .paper-bg { position: fixed; inset: 0; z-index: -1; background: var(--oat) url(/img/oatmeal-wide.jpg) center / cover no-repeat; }
+  @media (orientation: portrait) { .paper-bg { background-image: url(/img/oatmeal-tall.jpg); } }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--oat); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.85; word-break: keep-all; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .wrap { width: 100%; max-width: 820px; margin-inline: auto; padding-inline: 20px; }
+  .top { padding-block: 24px; border-bottom: 1px solid var(--rule); }
+  .top img { height: 40px; width: auto; display: block; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: 72px; }
+  h1 { font-size: clamp(22px, 5.5vw, 28px); font-weight: 600; margin: 0 0 32px; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .links a { display: inline-block; padding: 12px 22px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); text-decoration: none; font-size: 15px; }
+  .links a:hover { border-color: var(--ink-dim); }
+  footer { border-top: 1px solid var(--rule); padding-block: 32px 48px; font-size: 14px; color: var(--ink-dim); }
+</style>
+</head>
+<body>
+<div class="paper-bg" aria-hidden="true"></div>
+<header class="wrap top">
+  <a href="/"><img src="/img/logo.png" alt="Indwell 첫 화면으로"></a>
+</header>
+<main class="wrap">
+  <h1>찾으시는 페이지가 없습니다.</h1>
+  <div class="links">
+    <a href="/">첫 화면으로</a>
+    <a href="/guide/">사용 설명서로</a>
+  </div>
+</main>
+<footer>
+  <div class="wrap">© 2026 Indwell · 문의 todtn002@kakao.com</div>
+</footer>
+</body>
+</html>
